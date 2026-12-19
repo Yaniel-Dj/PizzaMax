@@ -415,6 +415,16 @@
     }
   }
 
+  .pru-particle {
+    position: fixed;
+    font-size: 27px;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    animation: volar-pizza 1.7s cubic-bezier(0.25, 0.8, 0.5, 1) forwards;
+    filter: drop-shadow(0 0 6px rgba(76, 175, 80, .75));
+  }
+
   /* ==================================================== */
   /* ===== CSS DEL LOGO DE CARGA "PIZZA MAX" ===== */
   /* ==================================================== */
@@ -788,9 +798,9 @@
 
     <!-- PRu Oriental -->
     <div class="pizza-card">
-      <span class="badge">🥟 Especial</span>
-      <img src="https://cdn0.celebritax.com/sites/default/files/styles/rectangle_blur_1200x900/public/1582279337-pru-bebida-origen-frances-muy-popular-oriente-cuba.jpg"
-           alt="Vaso de Prú oriental cubano, bebida tradicional de color ámbar" loading="lazy">
+      <span class="badge">🍾 Bebida tradicional</span>
+      <img src="https://www.tupruoriental.com/cdn/shop/files/snapedit_1741623226490_x346%402x.png?v=1747278557"
+           alt="Botella de Prú Oriental cubano junto a su presentación verde" loading="lazy">
       <div class="pizza-info">
         <h4>PRu oriental</h4>
         <p>Bebida tradicional del oriente de Cuba, de color ámbar y sabor herbal. Se prepara con raíces y plantas aromáticas, jengibre, canela y azúcar morena, y se sirve bien fría.</p>
@@ -909,55 +919,50 @@ document.addEventListener("DOMContentLoaded", () => {
     const pizzaImages = document.querySelectorAll('.pizza-card img');
 
     pizzaImages.forEach(img => {
-        img.addEventListener('click', function(e) {
-            // Obtenemos las dimensiones y posición exacta de la imagen en pantalla
+        img.addEventListener('click', function() {
             const rect = this.getBoundingClientRect();
-            
-            // Vamos a lanzar 24 pizzitas desde los 4 bordes
-            for (let i = 0; i < 24; i++) {
-                // Elegimos un borde al azar (0=arriba, 1=derecha, 2=abajo, 3=izquierda)
+            const cardTitle = this.closest('.pizza-card')?.querySelector('h4')?.textContent || '';
+            const isPru = /pr[uú]/i.test(cardTitle);
+            const particleCount = isPru ? 18 : 24;
+
+            // Cada producto tiene su propia animación: pizzas para las pizzas y botellitas para el Prú.
+            for (let i = 0; i < particleCount; i++) {
                 const edge = Math.floor(Math.random() * 4);
                 let startX, startY, angle;
-                
-                if (edge === 0) { 
-                    // Borde Superior -> Salen hacia arriba
+
+                if (edge === 0) {
                     startX = rect.left + Math.random() * rect.width;
                     startY = rect.top;
                     angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.2;
-                } else if (edge === 1) { 
-                    // Borde Derecho -> Salen hacia la derecha
+                } else if (edge === 1) {
                     startX = rect.right;
                     startY = rect.top + Math.random() * rect.height;
-                    angle = 0 + (Math.random() - 0.5) * 1.2;
-                } else if (edge === 2) { 
-                    // Borde Inferior -> Salen hacia abajo
+                    angle = (Math.random() - 0.5) * 1.2;
+                } else if (edge === 2) {
                     startX = rect.left + Math.random() * rect.width;
                     startY = rect.bottom;
                     angle = Math.PI / 2 + (Math.random() - 0.5) * 1.2;
-                } else { 
-                    // Borde Izquierdo -> Salen hacia la izquierda
+                } else {
                     startX = rect.left;
                     startY = rect.top + Math.random() * rect.height;
                     angle = Math.PI + (Math.random() - 0.5) * 1.2;
                 }
-                
-                // Distancia y rotación aleatoria
+
                 const distance = 100 + Math.random() * 150;
                 const moveX = Math.cos(angle) * distance;
                 const moveY = Math.sin(angle) * distance;
                 const rotation = (Math.random() - 0.5) * 720;
 
-                createPizzaParticle(startX, startY, moveX, moveY, rotation);
+                createProductParticle(startX, startY, moveX, moveY, rotation, isPru);
             }
         });
     });
 
-    function createPizzaParticle(x, y, moveX, moveY, rotation) {
+    function createProductParticle(x, y, moveX, moveY, rotation, isPru) {
         const particle = document.createElement('div');
-        particle.classList.add('pizza-particle');
-        particle.textContent = '🍕';
+        particle.classList.add(isPru ? 'pru-particle' : 'pizza-particle');
+        particle.textContent = isPru ? '🍾' : '🍕';
 
-        // Asignamos las variables CSS
         particle.style.left = `${x}px`;
         particle.style.top = `${y}px`;
         particle.style.setProperty('--x', `${moveX}px`);
@@ -965,11 +970,7 @@ document.addEventListener("DOMContentLoaded", () => {
         particle.style.setProperty('--r', `${rotation}deg`);
 
         document.body.appendChild(particle);
-
-        // Eliminamos la partícula cuando termine la animación (1.6s + margen)
-        setTimeout(() => {
-            particle.remove();
-        }, 1700);
+        setTimeout(() => particle.remove(), 1800);
     }
 });
 </script>
