@@ -677,9 +677,87 @@
     0%, 80%, 100% { transform: scale(0.5); opacity: 0.3; }
     40% { transform: scale(1.2); opacity: 1; }
   }
+
+  /* FOOTER RENOVADO — identidad Pizza Max */
+  footer {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 20px 24px;
+    padding-bottom: 130px;
+    text-align: left;
+    color: #b8b8b8;
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(198,40,40,.18), transparent 48%),
+      radial-gradient(ellipse at 85% 100%, rgba(255,202,40,.09), transparent 42%),
+      rgba(8,8,8,.96);
+    border-top: 1px solid rgba(255,202,40,.45);
+    box-shadow: 0 -18px 45px rgba(0,0,0,.28);
+  }
+  .footer-inner {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 34px;
+  }
+  .footer-brand h2 {
+    color: #ffca28;
+    font-size: 1.65rem;
+    margin-bottom: 10px;
+    letter-spacing: .3px;
+  }
+  .footer-brand p, .footer-column p {
+    color: #aaa;
+    font-size: .94rem;
+    line-height: 1.75;
+  }
+  .footer-column h3 {
+    color: #ffca28;
+    font-size: 1rem;
+    margin-bottom: 13px;
+  }
+  footer .footer-phone { font-size: 1.12rem; margin: 8px 0; }
+  footer .footer-phone a { color: #25D366; font-weight: 800; }
+  footer .footer-hours { margin-top: 8px; color: #ffca28; font-weight: 700; }
+  .footer-contact-links { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
+  .footer-contact-links a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:9px 13px;
+    border-radius:22px;
+    color:#fff;
+    font-size:.86rem;
+    font-weight:700;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.07);
+    transition:transform .2s, background .2s;
+  }
+  .footer-contact-links a:hover { transform:translateY(-2px); background:rgba(255,255,255,.14); }
+  .footer-contact-links .footer-wa { background:#168c4a; border-color:#25D366; }
+  .footer-bottom {
+    width:min(1100px,100%);
+    margin:32px auto 0;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.12);
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    color:#777;
+    font-size:.82rem;
+  }
+  .footer-bottom a { color:#ffca28; }
+  @media (max-width:700px) {
+    .footer-inner { grid-template-columns:1fr; gap:24px; }
+    footer { padding-top:36px; }
+    .footer-bottom { margin-top:26px; }
+  }
+
 </style>
 </head>
-<body>
+<body id="top">
 
 <!-- ===== LOGO DE CARGA ===== -->
 <div id="loading-screen" role="status" aria-label="Cargando">
@@ -916,12 +994,33 @@
   </div>
 </section>
 
-<footer>
-  <p>🍕 Pizza Max · Pizza Cubana 🇨🇺 · Hecho con ❤️</p>
-  <p class="footer-phone">📞 <a href="tel:58694855">58694855</a></p>
-  <p class="footer-hours">⏰ Todos los días desde las 4:30 PM</p>
-  <p style="margin-top:12px;font-size:.9rem;">💵 Efectivo (precio normal) · 🏦 Transferencia (+35%)</p>
-  <p style="margin-top:10px;font-size:.9rem;">Síguenos en <a href="#">Instagram</a> · <a href="#">Facebook</a></p>
+<footer id="contacto">
+  <div class="footer-inner">
+    <section class="footer-brand" aria-label="Acerca de Pizza Max">
+      <h2>🍕 Pizza Max 🇨🇺</h2>
+      <p>El sabor de la auténtica pizza cubana, preparada para compartir y disfrutar.</p>
+      <div class="footer-contact-links">
+        <a class="footer-wa" href="https://api.whatsapp.com/send?phone=5358694855&text=Hola%21%20Quiero%20hacer%20un%20pedido">💬 WhatsApp</a>
+        <a href="sms:58694855?body=Hola%21%20Quiero%20hacer%20un%20pedido%20en%20Pizza%20Max">✉️ SMS</a>
+      </div>
+    </section>
+    <section class="footer-column">
+      <h3>📞 Contacto</h3>
+      <p class="footer-phone"><a href="tel:58694855">58694855</a></p>
+      <p>Escríbenos para realizar tu pedido o consultar cualquier detalle.</p>
+    </section>
+    <section class="footer-column">
+      <h3>🕓 Horario y pagos</h3>
+      <p class="footer-hours">Todos los días desde las 4:30 PM</p>
+      <p>💵 Efectivo: precio normal</p>
+      <p>🏦 Transferencia: precio +35%</p>
+    </section>
+  </div>
+  <div class="footer-bottom">
+    <span>🍕 Pizza Max · Pizza Cubana · Hecho con ❤️</span>
+    <span>© <span id="footer-year">2026</span> Pizza Max. Todos los derechos reservados.</span>
+    <a href="#top" aria-label="Volver al inicio">Volver arriba ↑</a>
+  </div>
 </footer>
 
 <!-- BOTÓN FLOTANTE SMS -->
