@@ -391,6 +391,70 @@
     .top-banner { font-size: .85rem; padding: 8px 10px; }
   }
 
+  /* LIQUID GLASS — acabado cristalino estilo iPhone */
+  header {
+    background: rgba(25,25,28,.72);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    backdrop-filter: blur(22px) saturate(165%);
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 10px 35px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.12);
+  }
+  .top-banner {
+    background: linear-gradient(110deg, rgba(198,40,40,.88), rgba(255,202,40,.88));
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .info-card, .pizza-card {
+    background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+    border: 1px solid rgba(255,255,255,.16);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+    box-shadow: 0 12px 32px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.12);
+  }
+  .pizza-card { isolation: isolate; }
+  .pizza-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(125deg, rgba(255,255,255,.13), transparent 28%, transparent 70%, rgba(255,202,40,.06));
+    opacity: .75;
+  }
+  .pizza-card img { position: relative; z-index: 0; }
+  .pizza-info { position: relative; z-index: 2; }
+  .badge { box-shadow: 0 4px 14px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.35); }
+  .call-btn, .hero-btn, .order-btn, .floating-btn {
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: 0 8px 22px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.22);
+  }
+  .info-card:hover, .pizza-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,202,40,.65);
+    box-shadow: 0 18px 42px rgba(0,0,0,.38), 0 0 24px rgba(255,202,40,.12), inset 0 1px rgba(255,255,255,.2);
+  }
+  .pizza-card, .info-card, .call-btn, .hero-btn, .order-btn {
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease;
+  }
+  .sparkle-particle {
+    position: fixed;
+    z-index: 100000;
+    pointer-events: none;
+    color: #ffdf75;
+    font-size: 18px;
+    text-shadow: 0 0 12px rgba(255,202,40,.95);
+    animation: sparkle-burst .95s ease-out forwards;
+  }
+  @keyframes sparkle-burst {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.2) rotate(0); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.5) rotate(150deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  }
+
   /* ==================================================== */
   /* ===== ANIMACIÓN DE PIZZITAS DESDE LOS BORDES ===== */
   /* ==================================================== */
@@ -757,12 +821,12 @@
 
     <!-- Napolitana -->
     <div class="pizza-card">
-      <span class="badge">🍕 Clásica</span>
+      <span class="badge">🇨🇺 Pizza cubana tradicional</span>
       <img src="img/cc820af8-42c6-469c-a675-bbd785a046fd.jpeg"
            alt="Pizza de queso" loading="lazy">
       <div class="pizza-info">
         <h4>Pizza</h4>
-        <p>Masa artesanal cubierta con queso mozzarella derretido. Sencilla y deliciosa.</p>
+        <p>La clásica pizza cubana de queso: masa gruesita, suave y esponjosa, salsa con un toque dulzón y queso mozzarella bien fundido. Con su borde doradito, ¡perfecta para doblar y disfrutar!</p>
         <div class="price">$250</div>
         <div class="order-buttons">
           <a class="order-btn wa"
@@ -782,12 +846,12 @@
 
     <!-- Pizza Doble Queso -->
     <div class="pizza-card">
-      <span class="badge">🧀 Doble queso</span>
+      <span class="badge">🧀 Doble queso cubano</span>
       <img src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=600"
            alt="Pizza doble queso" loading="lazy">
       <div class="pizza-info">
         <h4>Pizza Doble Queso</h4>
-        <p>Pizza cubana con doble porción de queso mozzarella derretido.</p>
+        <p>Todo el sabor de la pizza cubana tradicional: masa suave y esponjosa, salsa sabrosa y una generosa doble capa de mozzarella fundida. Quesito dorado en los bordes y mucho sabor en cada mordida.</p>
         <div class="price">$350</div>
         <div class="order-buttons">
           <a class="order-btn wa" href="https://api.whatsapp.com/send?phone=5358694855&text=Hola%21%20Quiero%20pedir%20una%20Pizza%20Doble%20Queso%20de%20%24350">Pedir por WhatsApp</a>
@@ -814,12 +878,12 @@
 
     <!-- Familiar -->
     <div class="pizza-card">
-      <span class="badge">👨‍👩‍👧 Familiar</span>
+      <span class="badge">🇨🇺 Familiar cubana</span>
       <img src="img/11305db3-d30b-46b6-b821-5b3d90864ddd.jpeg"
            alt="Pizza Familiar de queso" loading="lazy">
       <div class="pizza-info">
         <h4>Familiar</h4>
-        <p>Pizza grande para compartir en familia, masa artesanal con queso mozzarella. Solo queso.</p>
+        <p>Una pizza cubana grande para compartir: masa artesanal gruesita y esponjosa, salsa con su toque dulzón y queso mozzarella fundido. Solo queso, al estilo clásico de Cuba.</p>
         <div class="price">$3.500</div>
         <div class="order-buttons">
           <a class="order-btn wa"
@@ -838,12 +902,12 @@
 
     <!-- Familiar Doble Queso -->
     <div class="pizza-card">
-      <span class="badge">⭐ Especial</span>
+      <span class="badge">⭐ Familiar doble queso cubano</span>
       <img src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=600"
            alt="Pizza Familiar Doble Queso" loading="lazy">
       <div class="pizza-info">
         <h4>Familiar Doble Queso</h4>
-        <p>Nuestra familiar cubana con el doble de queso mozzarella derretido. Para los amantes del queso.</p>
+        <p>La tradición cubana en tamaño familiar y con doble queso: masa suave, salsa sabrosa y mozzarella abundante, fundida hasta llegar a los bordes doraditos. Ideal para compartir.</p>
         <div class="price">$4.000</div>
         <div class="order-buttons">
           <a class="order-btn wa"
@@ -954,9 +1018,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 const rotation = (Math.random() - 0.5) * 720;
 
                 createProductParticle(startX, startY, moveX, moveY, rotation, isPru);
+                // Destellos dorados para las pizzas; el Prú conserva sus botellitas.
+                if (!isPru && i % 3 === 0) createSparkle(startX, startY);
             }
         });
     });
+
+    function createSparkle(x, y) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle-particle';
+        sparkle.textContent = Math.random() > .5 ? '✦' : '✨';
+        sparkle.style.left = x + 'px';
+        sparkle.style.top = y + 'px';
+        sparkle.style.setProperty('--x', ((Math.random() - .5) * 180) + 'px');
+        sparkle.style.setProperty('--y', ((Math.random() - .5) * 180) + 'px');
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+    }
 
     function createProductParticle(x, y, moveX, moveY, rotation, isPru) {
         const particle = document.createElement('div');
