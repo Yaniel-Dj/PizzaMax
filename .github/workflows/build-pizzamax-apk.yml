@@ -8,7 +8,7 @@ on:
       - ".github/workflows/build-pizzamax-apk.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -40,6 +40,19 @@ jobs:
           gradle-version: "8.9"
           build-root-directory: android
           arguments: assembleDebug --stacktrace
+
+      - name: Publish APK to website repository
+        shell: bash
+        run: |
+          mkdir -p downloads
+          cp android/app/build/outputs/apk/debug/app-debug.apk downloads/Pizza-Max.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/Pizza-Max.apk
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Pizza-Max Android APK"
+            git push origin HEAD:main
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
