@@ -41,6 +41,19 @@ jobs:
           build-root-directory: android
           arguments: assembleDebug --stacktrace
 
+      - name: Verify APK package, SDK requirements and signature
+        shell: bash
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -t "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee /tmp/pizzamax-badging.txt
+          grep -q "package: name='com.pizzeria.app'" /tmp/pizzamax-badging.txt
+          grep -q "sdkVersion:'34'" /tmp/pizzamax-badging.txt
+          grep -q "targetSdkVersion:'35'" /tmp/pizzamax-badging.txt
+          sha256sum "$APK"
+
       - name: Publish APK to website repository
         shell: bash
         run: |
