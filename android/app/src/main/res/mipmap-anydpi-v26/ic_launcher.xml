@@ -1,4 +1,5 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/launcher_background" />
     <foreground android:drawable="@drawable/pizza_mark" />
+    <monochrome android:drawable="@drawable/pizza_mark" />
 </adaptive-icon>
